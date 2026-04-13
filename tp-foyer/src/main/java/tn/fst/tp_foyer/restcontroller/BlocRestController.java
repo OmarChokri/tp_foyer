@@ -1,6 +1,6 @@
 package tn.fst.tp_foyer.restcontroller;
 
-import lombok.AllArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import tn.fst.tp_foyer.entity.Bloc;
 import tn.fst.tp_foyer.service.IBlocService;
@@ -8,9 +8,9 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/bloc")
-@AllArgsConstructor
 public class BlocRestController {
 
+    @Autowired
     IBlocService blocService;
 
     @GetMapping("/retrieve-all-blocs")

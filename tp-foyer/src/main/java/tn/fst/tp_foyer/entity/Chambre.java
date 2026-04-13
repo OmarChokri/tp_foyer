@@ -17,7 +17,6 @@ public class Chambre {
 
     @ManyToOne
     @JoinColumn(name = "bloc_id")
-    @JsonIgnore
     private Bloc bloc;
 
     @OneToMany(mappedBy = "chambre", cascade = CascadeType.ALL)
@@ -42,4 +41,10 @@ public class Chambre {
 
     public TypeChambre getTypeC() { return typeC; }
     public void setTypeC(TypeChambre typeC) { this.typeC = typeC; }
+
+    public Bloc getBloc() { return bloc; }
+    public void setBloc(Bloc bloc) { this.bloc = bloc; }
+
+    public List<Reservation> getReservations() { return reservations; }
+    public void setReservations(List<Reservation> reservations) { this.reservations = reservations; }
 }
